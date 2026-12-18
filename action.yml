@@ -77,3 +77,6 @@ runs:
         [ -n "$INPUT_FAIL_ON" ] && args+=(--fail-on "$INPUT_FAIL_ON")
         [ "$INPUT_OFFLINE" = "true" ] && args+=(--offline)
         "$RUNNER_TEMP/souqposture" "${args[@]}"
+branding:
+  icon: check-circle
+  color: white
