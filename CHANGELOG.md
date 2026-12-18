@@ -2,7 +2,31 @@
 
 All notable changes to Souq Posture are recorded here.
 
-## [0.1.0] - 2026-12-18
+## [1.0.2] - 2026-12-18
+
+### Changed
+
+- Rebuilt the PDF report layout with a dark title band, coloured grade circle, severity stat tiles, structured section headings, severity badges, evidence code boxes and aligned finding rows.
+- Added PDF bookmarks for every section and finding, document metadata, running headers and "Page X of Y" footers.
+- Kept findings together across page breaks and stopped orphaned headings.
+- Added a footer reading `SOUQ POSTURE | Security posture report | Souq Limited`, with "Souq Limited" linked to https://souqlimited.org/.
+- Regenerated `examples/report.pdf` with the new layout.
+
+## [1.0.1] - 2026-12-18
+
+### Changed
+
+- Added Release, Go Reference, License and Public Good badges to the README.
+- Reworked the README Why section into a table with official links to CBN, NDPA and PCI documents.
+- Added GitHub Action branding: check-circle icon in white.
+- Updated `github.com/miekg/dns` to 1.1.74 and GitHub Actions to checkout v7, setup-go v7 and upload-artifact v7.
+- Moved the build to Go 1.26 across the Dockerfile, workflows and docs, replacing `golang:1.23-alpine` with `golang:1.26-alpine`.
+
+### Fixed
+
+- Replaced the empty devcontainers Dependabot entry with Go, GitHub Actions and Docker updates.
+
+## [1.0.0] - 2026-12-18
 
 ### Added
 
@@ -18,4 +42,6 @@ All notable changes to Souq Posture are recorded here.
 - Authorisation flags for network scans and private host protection.
 - Dockerfile, GitHub Action, scan and release workflows, demo lab and tests.
 
-[0.1.0]: https://github.com/souqlimited/souq-posture/releases/tag/v0.1.0
+[1.0.2]: https://github.com/souqlimited/souq-posture/releases/tag/v1.0.2
+[1.0.1]: https://github.com/souqlimited/souq-posture/releases/tag/v1.0.1
+[1.0.0]: https://github.com/souqlimited/souq-posture/releases/tag/v1.0.0
