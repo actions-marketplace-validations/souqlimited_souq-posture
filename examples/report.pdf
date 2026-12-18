@@ -1,0 +1,679 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4463 >>
+stream
+BT /F2 12 Tf 48 784.0 Td (Souq Limited - Security Posture Report) Tj ET
+BT /F1 10 Tf 48 766.0 Td (Overall grade: F - Critical exposure. Treat as an active security incident and remediate now.) Tj ET
+BT /F1 10 Tf 48 753.5 Td (Scan ID: scan-0bb89ee4594b | Generated: 2026-12-18 16:06 UTC | Tool: souqposture 0.1.0 |) Tj ET
+BT /F1 10 Tf 48 741.0 Td (Ruleset: 2026.12.1) Tj ET
+BT /F1 10 Tf 48 728.5 Td (Organisation: Souq Limited | Scope: repo:examples/vulnerable-demo-lab) Tj ET
+BT /F1 10 Tf 48 716.0 Td (Authorised by: Souq Limited | Reference: DEMO-001 | Mode: Online) Tj ET
+BT /F1 10 Tf 48 703.5 Td () Tj ET
+BT /F2 12 Tf 48 685.0 Td (Executive summary) Tj ET
+BT /F1 10 Tf 48 667.0 Td (Critical: 2 | High: 19 | Medium: 5 | Low: 2 | Info: 0 | Total: 28) Tj ET
+BT /F1 10 Tf 48 654.5 Td () Tj ET
+BT /F2 12 Tf 48 636.0 Td (Top findings) Tj ET
+BT /F1 10 Tf 48 618.0 Td (1. [Critical] AWS access key exposed \(Secrets\) - Disable and rotate the key now, review) Tj ET
+BT /F1 10 Tf 48 605.5 Td (CloudTrail for use, remove it from source and history, and move secrets to a managed vault.) Tj ET
+BT /F1 10 Tf 48 593.0 Td (2. [Critical] Private key exposed \(Secrets\) - Revoke and rotate the key pair immediately, remove) Tj ET
+BT /F1 10 Tf 48 580.5 Td (the key from source and history, and store private keys in an HSM or secret manager.) Tj ET
+BT /F1 10 Tf 48 568.0 Td (3. [High] Known vulnerability in lodash 4.17.15 \(Dependencies\) - Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 555.5 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 543.0 Td (4. [High] Known vulnerability in lodash 4.17.15 \(Dependencies\) - Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 530.5 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 518.0 Td (5. [High] Known vulnerability in lodash 4.17.15 \(Dependencies\) - Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 505.5 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 493.0 Td () Tj ET
+BT /F2 12 Tf 48 474.5 Td (What to fix this week) Tj ET
+BT /F1 10 Tf 48 456.5 Td (- AWS access key exposed on app.js: Disable and rotate the key now, review CloudTrail for use,) Tj ET
+BT /F1 10 Tf 48 444.0 Td (remove it from source and history, and move secrets to a managed vault.) Tj ET
+BT /F1 10 Tf 48 431.5 Td (- Private key exposed on fake-key.pem: Revoke and rotate the key pair immediately, remove the) Tj ET
+BT /F1 10 Tf 48 419.0 Td (key from source and history, and store private keys in an HSM or secret manager.) Tj ET
+BT /F1 10 Tf 48 406.5 Td (- Known vulnerability in lodash 4.17.15 on package-lock.json: Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 394.0 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 381.5 Td (- Known vulnerability in lodash 4.17.15 on package-lock.json: Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 369.0 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 356.5 Td (- Known vulnerability in lodash 4.17.15 on package-lock.json: Upgrade to a fixed version or) Tj ET
+BT /F1 10 Tf 48 344.0 Td (apply mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 331.5 Td (- Public access setting in CloudFormation on cloudformation.yaml: Set public access to false or) Tj ET
+BT /F1 10 Tf 48 319.0 Td (remove public ACLs and use least privilege policies.) Tj ET
+BT /F1 10 Tf 48 306.5 Td (- SYS_ADMIN capability granted to a container on docker-compose.yml: Drop all capabilities and) Tj ET
+BT /F1 10 Tf 48 294.0 Td (add only the specific capability required.) Tj ET
+BT /F1 10 Tf 48 281.5 Td (- Docker socket mounted in a container on docker-compose.yml: Remove the socket mount or use a) Tj ET
+BT /F1 10 Tf 48 269.0 Td (restricted proxy with limited API access.) Tj ET
+BT /F1 10 Tf 48 256.5 Td (- Host network mode in Docker Compose on docker-compose.yml: Remove host network mode and) Tj ET
+BT /F1 10 Tf 48 244.0 Td (publish only required ports bound to specific interfaces.) Tj ET
+BT /F1 10 Tf 48 231.5 Td (- Privileged container in Docker Compose on docker-compose.yml: Remove privileged mode and grant) Tj ET
+BT /F1 10 Tf 48 219.0 Td (only the specific capabilities or devices the service needs.) Tj ET
+BT /F1 10 Tf 48 206.5 Td (- Host namespace enabled in Kubernetes on k8s-deployment.yaml: Remove host namespace settings) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4327 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (unless strictly required and document any exception.) Tj ET
+BT /F1 10 Tf 48 777.5 Td (- Privileged container in Kubernetes manifest on k8s-deployment.yaml: Remove privileged mode,) Tj ET
+BT /F1 10 Tf 48 765.0 Td (set allowPrivilegeEscalation false, drop capabilities and run as non-root.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (- Open ingress rule in infrastructure code on main.tf: Restrict the CIDR to known networks, use) Tj ET
+BT /F1 10 Tf 48 740.0 Td (a VPN or bastion, and limit ports.) Tj ET
+BT /F1 10 Tf 48 727.5 Td (- Publicly accessible database in Terraform on main.tf: Set publicly_accessible to false, place) Tj ET
+BT /F1 10 Tf 48 715.0 Td (the database in a private subnet and restrict security groups.) Tj ET
+BT /F1 10 Tf 48 702.5 Td (- Public storage ACL in Terraform on main.tf: Use private ACLs and bucket policies, enable) Tj ET
+BT /F1 10 Tf 48 690.0 Td (public access block and review existing objects.) Tj ET
+BT /F1 10 Tf 48 677.5 Td (- Possible BVN exposed on app.js: Remove the value from the file, rotate any related access,) Tj ET
+BT /F1 10 Tf 48 665.0 Td (review logs and access history, and notify the data protection officer. Replace real values with) Tj ET
+BT /F1 10 Tf 48 652.5 Td (synthetic test data.) Tj ET
+BT /F1 10 Tf 48 640.0 Td (- Possible NIN exposed on app.js: Remove the value, restrict access to the source, review audit) Tj ET
+BT /F1 10 Tf 48 627.5 Td (logs and use synthetic test data.) Tj ET
+BT /F1 10 Tf 48 615.0 Td (- Database URL with credentials exposed on .env: Rotate the database password, restrict network) Tj ET
+BT /F1 10 Tf 48 602.5 Td (access, remove the URL from source and use environment or vault delivery.) Tj ET
+BT /F1 10 Tf 48 590.0 Td (- Database URL with credentials exposed on app.js: Rotate the database password, restrict) Tj ET
+BT /F1 10 Tf 48 577.5 Td (network access, remove the URL from source and use environment or vault delivery.) Tj ET
+BT /F1 10 Tf 48 565.0 Td (- Possible API key or secret in source on .env: Confirm the value is a real secret, rotate it,) Tj ET
+BT /F1 10 Tf 48 552.5 Td (remove it from source and git history, and load it from a secret manager.) Tj ET
+BT /F1 10 Tf 48 540.0 Td (- Possible API key or secret in source on app.js: Confirm the value is a real secret, rotate it,) Tj ET
+BT /F1 10 Tf 48 527.5 Td (remove it from source and git history, and load it from a secret manager.) Tj ET
+BT /F1 10 Tf 48 515.0 Td () Tj ET
+BT /F2 12 Tf 48 496.5 Td (Scope and method) Tj ET
+BT /F1 10 Tf 48 478.5 Td (Targets: repo:examples/vulnerable-demo-lab. Passive, read-only checks. Offline: false.) Tj ET
+BT /F1 10 Tf 48 466.0 Td () Tj ET
+BT /F2 12 Tf 48 447.5 Td (Findings) Tj ET
+BT /F1 10 Tf 48 429.5 Td () Tj ET
+BT /F2 12 Tf 48 411.0 Td ([Critical] AWS access key exposed \(SEC-AWS-ACCESS-KEY\)) Tj ET
+BT /F1 10 Tf 48 393.0 Td (Category: Secrets | Confidence: high | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 380.5 Td (Evidence: line 4: aws_access_key_id: "[REDACTED]",) Tj ET
+BT /F1 10 Tf 48 368.0 Td (Why it matters: Leaked cloud keys can give attackers access to customer data, billing and) Tj ET
+BT /F1 10 Tf 48 355.5 Td (infrastructure.) Tj ET
+BT /F1 10 Tf 48 343.0 Td (Remediation: Disable and rotate the key now, review CloudTrail for use, remove it from source) Tj ET
+BT /F1 10 Tf 48 330.5 Td (and history, and move secrets to a managed vault.) Tj ET
+BT /F1 10 Tf 48 318.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 305.5 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 293.0 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 280.5 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 268.0 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 255.5 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 243.0 Td () Tj ET
+BT /F2 12 Tf 48 224.5 Td ([Critical] Private key exposed \(SEC-PRIVATE-KEY\)) Tj ET
+BT /F1 10 Tf 48 206.5 Td (Category: Secrets | Confidence: high | Asset: fake-key.pem) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4449 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (Evidence: line 1: [REDACTED:PRIVATE_KEY]) Tj ET
+BT /F1 10 Tf 48 777.5 Td (Why it matters: A leaked private key can be used to impersonate services, decrypt traffic or) Tj ET
+BT /F1 10 Tf 48 765.0 Td (sign tokens.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (Remediation: Revoke and rotate the key pair immediately, remove the key from source and history,) Tj ET
+BT /F1 10 Tf 48 740.0 Td (and store private keys in an HSM or secret manager.) Tj ET
+BT /F1 10 Tf 48 727.5 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 715.0 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 702.5 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 690.0 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 677.5 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 665.0 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 652.5 Td () Tj ET
+BT /F2 12 Tf 48 634.0 Td ([High] Known vulnerability in lodash 4.17.15 \(DEP-VULN\)) Tj ET
+BT /F1 10 Tf 48 616.0 Td (Category: Dependencies | Confidence: high | Asset: package-lock.json) Tj ET
+BT /F1 10 Tf 48 603.5 Td (Evidence: lodash 4.17.15 \(npm, package-lock.json\): Command Injection in lodash [aliases:) Tj ET
+BT /F1 10 Tf 48 591.0 Td (CVE-2021-23337]) Tj ET
+BT /F1 10 Tf 48 578.5 Td (Why it matters: Known vulnerable packages are a common entry point for attackers.) Tj ET
+BT /F1 10 Tf 48 566.0 Td (Remediation: Upgrade to a fixed version or apply mitigation, and add dependency scanning to the) Tj ET
+BT /F1 10 Tf 48 553.5 Td (build pipeline.) Tj ET
+BT /F1 10 Tf 48 541.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; ISO) Tj ET
+BT /F1 10 Tf 48 528.5 Td (27001:2022 - ISO-A.8.8: Management of technical vulnerabilities; NIST CSF 2.0 - NIST-DE.CM:) Tj ET
+BT /F1 10 Tf 48 516.0 Td (Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and) Tj ET
+BT /F1 10 Tf 48 503.5 Td (continuous improvement; PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems) Tj ET
+BT /F1 10 Tf 48 491.0 Td () Tj ET
+BT /F2 12 Tf 48 472.5 Td ([High] Known vulnerability in lodash 4.17.15 \(DEP-VULN\)) Tj ET
+BT /F1 10 Tf 48 454.5 Td (Category: Dependencies | Confidence: high | Asset: package-lock.json) Tj ET
+BT /F1 10 Tf 48 442.0 Td (Evidence: lodash 4.17.15 \(npm, package-lock.json\): Prototype Pollution in lodash [aliases:) Tj ET
+BT /F1 10 Tf 48 429.5 Td (CVE-2020-8203]) Tj ET
+BT /F1 10 Tf 48 417.0 Td (Why it matters: Known vulnerable packages are a common entry point for attackers.) Tj ET
+BT /F1 10 Tf 48 404.5 Td (Remediation: Upgrade to a fixed version or apply mitigation, and add dependency scanning to the) Tj ET
+BT /F1 10 Tf 48 392.0 Td (build pipeline.) Tj ET
+BT /F1 10 Tf 48 379.5 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; ISO) Tj ET
+BT /F1 10 Tf 48 367.0 Td (27001:2022 - ISO-A.8.8: Management of technical vulnerabilities; NIST CSF 2.0 - NIST-DE.CM:) Tj ET
+BT /F1 10 Tf 48 354.5 Td (Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and) Tj ET
+BT /F1 10 Tf 48 342.0 Td (continuous improvement; PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems) Tj ET
+BT /F1 10 Tf 48 329.5 Td () Tj ET
+BT /F2 12 Tf 48 311.0 Td ([High] Known vulnerability in lodash 4.17.15 \(DEP-VULN\)) Tj ET
+BT /F1 10 Tf 48 293.0 Td (Category: Dependencies | Confidence: high | Asset: package-lock.json) Tj ET
+BT /F1 10 Tf 48 280.5 Td (Evidence: lodash 4.17.15 \(npm, package-lock.json\): lodash vulnerable to Code Injection via) Tj ET
+BT /F1 10 Tf 48 268.0 Td (`_.template` imports key names [aliases: CVE-2026-4800]) Tj ET
+BT /F1 10 Tf 48 255.5 Td (Why it matters: Known vulnerable packages are a common entry point for attackers.) Tj ET
+BT /F1 10 Tf 48 243.0 Td (Remediation: Upgrade to a fixed version or apply mitigation, and add dependency scanning to the) Tj ET
+BT /F1 10 Tf 48 230.5 Td (build pipeline.) Tj ET
+BT /F1 10 Tf 48 218.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; ISO) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4485 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (27001:2022 - ISO-A.8.8: Management of technical vulnerabilities; NIST CSF 2.0 - NIST-DE.CM:) Tj ET
+BT /F1 10 Tf 48 777.5 Td (Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and) Tj ET
+BT /F1 10 Tf 48 765.0 Td (continuous improvement; PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems) Tj ET
+BT /F1 10 Tf 48 752.5 Td () Tj ET
+BT /F2 12 Tf 48 734.0 Td ([High] Public access setting in CloudFormation \(IAC-CFN-PUBLIC\)) Tj ET
+BT /F1 10 Tf 48 716.0 Td (Category: IaC | Confidence: medium | Asset: cloudformation.yaml) Tj ET
+BT /F1 10 Tf 48 703.5 Td (Evidence: line 7: PubliclyAccessible: true | line 11: AccessControl: PublicRead) Tj ET
+BT /F1 10 Tf 48 691.0 Td (Why it matters: Public cloud resources can expose data and services to the internet.) Tj ET
+BT /F1 10 Tf 48 678.5 Td (Remediation: Set public access to false or remove public ACLs and use least privilege policies.) Tj ET
+BT /F1 10 Tf 48 666.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 653.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 641.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 628.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 616.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 603.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 591.0 Td () Tj ET
+BT /F2 12 Tf 48 572.5 Td ([High] SYS_ADMIN capability granted to a container) Tj ET
+BT /F2 12 Tf 48 548.5 Td (\(IAC-COMPOSE-CAP-SYS-ADMIN\)) Tj ET
+BT /F1 10 Tf 48 530.5 Td (Category: IaC | Confidence: high | Asset: docker-compose.yml) Tj ET
+BT /F1 10 Tf 48 518.0 Td (Evidence: line 7: - SYS_ADMIN) Tj ET
+BT /F1 10 Tf 48 505.5 Td (Why it matters: SYS_ADMIN is close to root on the host and breaks container isolation.) Tj ET
+BT /F1 10 Tf 48 493.0 Td (Remediation: Drop all capabilities and add only the specific capability required.) Tj ET
+BT /F1 10 Tf 48 480.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 468.0 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 455.5 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 443.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 430.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 418.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 405.5 Td () Tj ET
+BT /F2 12 Tf 48 387.0 Td ([High] Docker socket mounted in a container \(IAC-COMPOSE-DOCKER-SOCKET\)) Tj ET
+BT /F1 10 Tf 48 369.0 Td (Category: IaC | Confidence: high | Asset: docker-compose.yml) Tj ET
+BT /F1 10 Tf 48 356.5 Td (Evidence: line 9: - /var/run/docker.sock:/var/run/docker.sock \(+1 more matches\)) Tj ET
+BT /F1 10 Tf 48 344.0 Td (Why it matters: Access to the Docker socket allows control of the host and other containers.) Tj ET
+BT /F1 10 Tf 48 331.5 Td (Remediation: Remove the socket mount or use a restricted proxy with limited API access.) Tj ET
+BT /F1 10 Tf 48 319.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 306.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 294.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 281.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 269.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 256.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 244.0 Td () Tj ET
+BT /F2 12 Tf 48 225.5 Td ([High] Host network mode in Docker Compose \(IAC-COMPOSE-HOST-NETWORK\)) Tj ET
+BT /F1 10 Tf 48 207.5 Td (Category: IaC | Confidence: high | Asset: docker-compose.yml) Tj ET
+BT /F1 10 Tf 48 195.0 Td (Evidence: line 4: network_mode: host) Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 4482 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (Why it matters: Host networking removes isolation and can expose host services.) Tj ET
+BT /F1 10 Tf 48 777.5 Td (Remediation: Remove host network mode and publish only required ports bound to specific) Tj ET
+BT /F1 10 Tf 48 765.0 Td (interfaces.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 740.0 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 727.5 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 715.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 702.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 690.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 677.5 Td () Tj ET
+BT /F2 12 Tf 48 659.0 Td ([High] Privileged container in Docker Compose \(IAC-COMPOSE-PRIVILEGED\)) Tj ET
+BT /F1 10 Tf 48 641.0 Td (Category: IaC | Confidence: high | Asset: docker-compose.yml) Tj ET
+BT /F1 10 Tf 48 628.5 Td (Evidence: line 5: privileged: true) Tj ET
+BT /F1 10 Tf 48 616.0 Td (Why it matters: A privileged container has broad access to the host and weakens isolation.) Tj ET
+BT /F1 10 Tf 48 603.5 Td (Remediation: Remove privileged mode and grant only the specific capabilities or devices the) Tj ET
+BT /F1 10 Tf 48 591.0 Td (service needs.) Tj ET
+BT /F1 10 Tf 48 578.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 566.0 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 553.5 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 541.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 528.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 516.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 503.5 Td () Tj ET
+BT /F2 12 Tf 48 485.0 Td ([High] Host namespace enabled in Kubernetes \(IAC-K8S-HOST-NAMESPACE\)) Tj ET
+BT /F1 10 Tf 48 467.0 Td (Category: IaC | Confidence: high | Asset: k8s-deployment.yaml) Tj ET
+BT /F1 10 Tf 48 454.5 Td (Evidence: line 15: hostNetwork: true) Tj ET
+BT /F1 10 Tf 48 442.0 Td (Why it matters: Host namespaces expose node processes and traffic to the container.) Tj ET
+BT /F1 10 Tf 48 429.5 Td (Remediation: Remove host namespace settings unless strictly required and document any exception.) Tj ET
+BT /F1 10 Tf 48 417.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 404.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 392.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 379.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 367.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 354.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 342.0 Td () Tj ET
+BT /F2 12 Tf 48 323.5 Td ([High] Privileged container in Kubernetes manifest \(IAC-K8S-PRIVILEGED\)) Tj ET
+BT /F1 10 Tf 48 305.5 Td (Category: IaC | Confidence: high | Asset: k8s-deployment.yaml) Tj ET
+BT /F1 10 Tf 48 293.0 Td (Evidence: line 20: privileged: true) Tj ET
+BT /F1 10 Tf 48 280.5 Td (Why it matters: A privileged container can escape to the node and compromise other workloads.) Tj ET
+BT /F1 10 Tf 48 268.0 Td (Remediation: Remove privileged mode, set allowPrivilegeEscalation false, drop capabilities and) Tj ET
+BT /F1 10 Tf 48 255.5 Td (run as non-root.) Tj ET
+BT /F1 10 Tf 48 243.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 230.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 218.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 4283 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 777.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 765.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 752.5 Td () Tj ET
+BT /F2 12 Tf 48 734.0 Td ([High] Open ingress rule in infrastructure code \(IAC-OPEN-INGRESS\)) Tj ET
+BT /F1 10 Tf 48 716.0 Td (Category: IaC | Confidence: medium | Asset: main.tf) Tj ET
+BT /F1 10 Tf 48 703.5 Td (Evidence: line 19: cidr_blocks = ["0.0.0.0/0"]) Tj ET
+BT /F1 10 Tf 48 691.0 Td (Why it matters: Open ingress exposes services to the whole internet and is often exploited.) Tj ET
+BT /F1 10 Tf 48 678.5 Td (Remediation: Restrict the CIDR to known networks, use a VPN or bastion, and limit ports.) Tj ET
+BT /F1 10 Tf 48 666.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 653.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 641.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 628.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 616.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 603.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 591.0 Td () Tj ET
+BT /F2 12 Tf 48 572.5 Td ([High] Publicly accessible database in Terraform \(IAC-TF-PUBLIC-DB\)) Tj ET
+BT /F1 10 Tf 48 554.5 Td (Category: IaC | Confidence: high | Asset: main.tf) Tj ET
+BT /F1 10 Tf 48 542.0 Td (Evidence: line 9: publicly_accessible = true) Tj ET
+BT /F1 10 Tf 48 529.5 Td (Why it matters: Databases reachable from the internet are scanned and attacked continuously.) Tj ET
+BT /F1 10 Tf 48 517.0 Td (Remediation: Set publicly_accessible to false, place the database in a private subnet and) Tj ET
+BT /F1 10 Tf 48 504.5 Td (restrict security groups.) Tj ET
+BT /F1 10 Tf 48 492.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 479.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 467.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 454.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 442.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 429.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 417.0 Td () Tj ET
+BT /F2 12 Tf 48 398.5 Td ([High] Public storage ACL in Terraform \(IAC-TF-PUBLIC-STORAGE\)) Tj ET
+BT /F1 10 Tf 48 380.5 Td (Category: IaC | Confidence: high | Asset: main.tf) Tj ET
+BT /F1 10 Tf 48 368.0 Td (Evidence: line 3: acl = "public-read") Tj ET
+BT /F1 10 Tf 48 355.5 Td (Why it matters: Public storage buckets have been behind several customer data leaks.) Tj ET
+BT /F1 10 Tf 48 343.0 Td (Remediation: Use private ACLs and bucket policies, enable public access block and review) Tj ET
+BT /F1 10 Tf 48 330.5 Td (existing objects.) Tj ET
+BT /F1 10 Tf 48 318.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 305.5 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 293.0 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 280.5 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 268.0 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 255.5 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 243.0 Td () Tj ET
+BT /F2 12 Tf 48 224.5 Td ([High] Possible BVN exposed \(NG-PII-BVN\)) Tj ET
+BT /F1 10 Tf 48 206.5 Td (Category: PII | Confidence: medium | Asset: app.js) Tj ET
+
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 4483 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (Evidence: line 13: bvn: "[REDACTED:NUMBER]",) Tj ET
+BT /F1 10 Tf 48 777.5 Td (Why it matters: BVN data is highly sensitive financial identity data. Exposure can enable) Tj ET
+BT /F1 10 Tf 48 765.0 Td (identity fraud and breaches NDPA security expectations.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (Remediation: Remove the value from the file, rotate any related access, review logs and access) Tj ET
+BT /F1 10 Tf 48 740.0 Td (history, and notify the data protection officer. Replace real values with synthetic test data.) Tj ET
+BT /F1 10 Tf 48 727.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 715.0 Td (27001:2022 - ISO-A.8.12: Data leakage prevention; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 702.5 Td (data protection by design; NDPA - NDPA-s.40: Personal data breach notification readiness \(72) Tj ET
+BT /F1 10 Tf 48 690.0 Td (hours\); NDPA - s.24 security of processing; NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 677.5 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 665.0 Td () Tj ET
+BT /F2 12 Tf 48 646.5 Td ([High] Possible NIN exposed \(NG-PII-NIN\)) Tj ET
+BT /F1 10 Tf 48 628.5 Td (Category: PII | Confidence: medium | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 616.0 Td (Evidence: line 14: nin: "[REDACTED:NUMBER]",) Tj ET
+BT /F1 10 Tf 48 603.5 Td (Why it matters: NIN data is sensitive identity data and can be used for impersonation.) Tj ET
+BT /F1 10 Tf 48 591.0 Td (Remediation: Remove the value, restrict access to the source, review audit logs and use) Tj ET
+BT /F1 10 Tf 48 578.5 Td (synthetic test data.) Tj ET
+BT /F1 10 Tf 48 566.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 553.5 Td (27001:2022 - ISO-A.8.12: Data leakage prevention; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 541.0 Td (data protection by design; NDPA - NDPA-s.40: Personal data breach notification readiness \(72) Tj ET
+BT /F1 10 Tf 48 528.5 Td (hours\); NDPA - s.24 security of processing; NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 516.0 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 503.5 Td () Tj ET
+BT /F2 12 Tf 48 485.0 Td ([High] Database URL with credentials exposed \(SEC-DB-URL\)) Tj ET
+BT /F1 10 Tf 48 467.0 Td (Category: Secrets | Confidence: high | Asset: .env) Tj ET
+BT /F1 10 Tf 48 454.5 Td (Evidence: line 4: DATABASE_URL=[REDACTED:DB_URL]) Tj ET
+BT /F1 10 Tf 48 442.0 Td (Why it matters: Attackers can connect directly to production or staging databases and extract) Tj ET
+BT /F1 10 Tf 48 429.5 Td (customer data.) Tj ET
+BT /F1 10 Tf 48 417.0 Td (Remediation: Rotate the database password, restrict network access, remove the URL from source) Tj ET
+BT /F1 10 Tf 48 404.5 Td (and use environment or vault delivery.) Tj ET
+BT /F1 10 Tf 48 392.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 379.5 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 367.0 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 354.5 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 342.0 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 329.5 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 317.0 Td () Tj ET
+BT /F2 12 Tf 48 298.5 Td ([High] Database URL with credentials exposed \(SEC-DB-URL\)) Tj ET
+BT /F1 10 Tf 48 280.5 Td (Category: Secrets | Confidence: high | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 268.0 Td (Evidence: line 5: database_url: "[REDACTED:DB_URL]",) Tj ET
+BT /F1 10 Tf 48 255.5 Td (Why it matters: Attackers can connect directly to production or staging databases and extract) Tj ET
+BT /F1 10 Tf 48 243.0 Td (customer data.) Tj ET
+BT /F1 10 Tf 48 230.5 Td (Remediation: Rotate the database password, restrict network access, remove the URL from source) Tj ET
+BT /F1 10 Tf 48 218.0 Td (and use environment or vault delivery.) Tj ET
+
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 4656 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 777.5 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 765.0 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 752.5 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 740.0 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 727.5 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 715.0 Td () Tj ET
+BT /F2 12 Tf 48 696.5 Td ([High] Possible API key or secret in source \(SEC-GENERIC-API-KEY\)) Tj ET
+BT /F1 10 Tf 48 678.5 Td (Category: Secrets | Confidence: medium | Asset: .env) Tj ET
+BT /F1 10 Tf 48 666.0 Td (Evidence: line 3: APP_SECRET=[REDACTED] | line 5: JWT_SECRET=[REDACTED]) Tj ET
+BT /F1 10 Tf 48 653.5 Td (Why it matters: Hard-coded credentials in source code are copied into backups, logs and version) Tj ET
+BT /F1 10 Tf 48 641.0 Td (history.) Tj ET
+BT /F1 10 Tf 48 628.5 Td (Remediation: Confirm the value is a real secret, rotate it, remove it from source and git) Tj ET
+BT /F1 10 Tf 48 616.0 Td (history, and load it from a secret manager.) Tj ET
+BT /F1 10 Tf 48 603.5 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 591.0 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 578.5 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 566.0 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 553.5 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 541.0 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 528.5 Td () Tj ET
+BT /F2 12 Tf 48 510.0 Td ([High] Possible API key or secret in source \(SEC-GENERIC-API-KEY\)) Tj ET
+BT /F1 10 Tf 48 492.0 Td (Category: Secrets | Confidence: medium | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 479.5 Td (Evidence: line 3: api_key: "[REDACTED]", | line 6: jwt_secret: "[REDACTED]",) Tj ET
+BT /F1 10 Tf 48 467.0 Td (Why it matters: Hard-coded credentials in source code are copied into backups, logs and version) Tj ET
+BT /F1 10 Tf 48 454.5 Td (history.) Tj ET
+BT /F1 10 Tf 48 442.0 Td (Remediation: Confirm the value is a real secret, rotate it, remove it from source and git) Tj ET
+BT /F1 10 Tf 48 429.5 Td (history, and load it from a secret manager.) Tj ET
+BT /F1 10 Tf 48 417.0 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; CBN CSF) Tj ET
+BT /F1 10 Tf 48 404.5 Td (- CBN-CSF-5.1: Data security, access control and configuration management; ISO 27001:2022 -) Tj ET
+BT /F1 10 Tf 48 392.0 Td (ISO-A.8.12: Data leakage prevention; ISO 27001:2022 - ISO-A.8.24: Use of cryptography; NDPA -) Tj ET
+BT /F1 10 Tf 48 379.5 Td (NDPA-s.24: Security of processing and data protection by design; NDPA - NDPA-s.40: Personal data) Tj ET
+BT /F1 10 Tf 48 367.0 Td (breach notification readiness \(72 hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous) Tj ET
+BT /F1 10 Tf 48 354.5 Td (monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 342.0 Td () Tj ET
+BT /F2 12 Tf 48 323.5 Td ([Medium] Known vulnerability in lodash 4.17.15 \(DEP-VULN\)) Tj ET
+BT /F1 10 Tf 48 305.5 Td (Category: Dependencies | Confidence: high | Asset: package-lock.json) Tj ET
+BT /F1 10 Tf 48 293.0 Td (Evidence: lodash 4.17.15 \(npm, package-lock.json\): Regular Expression Denial of Service \(ReDoS\)) Tj ET
+BT /F1 10 Tf 48 280.5 Td (in lodash [aliases: CVE-2020-28500]) Tj ET
+BT /F1 10 Tf 48 268.0 Td (Why it matters: Known vulnerable packages are a common entry point for attackers.) Tj ET
+BT /F1 10 Tf 48 255.5 Td (Remediation: Upgrade to a fixed version or apply mitigation, and add dependency scanning to the) Tj ET
+BT /F1 10 Tf 48 243.0 Td (build pipeline.) Tj ET
+BT /F1 10 Tf 48 230.5 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; ISO) Tj ET
+BT /F1 10 Tf 48 218.0 Td (27001:2022 - ISO-A.8.8: Management of technical vulnerabilities; NIST CSF 2.0 - NIST-DE.CM:) Tj ET
+
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 4348 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and) Tj ET
+BT /F1 10 Tf 48 777.5 Td (continuous improvement; PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems) Tj ET
+BT /F1 10 Tf 48 765.0 Td () Tj ET
+BT /F2 12 Tf 48 746.5 Td ([Medium] Known vulnerability in lodash 4.17.15 \(DEP-VULN\)) Tj ET
+BT /F1 10 Tf 48 728.5 Td (Category: Dependencies | Confidence: high | Asset: package-lock.json) Tj ET
+BT /F1 10 Tf 48 716.0 Td (Evidence: lodash 4.17.15 \(npm, package-lock.json\): Lodash has Prototype Pollution Vulnerability) Tj ET
+BT /F1 10 Tf 48 703.5 Td (in `_.unset`, `_.omit`, and `_.pullAt` functions [aliases: CVE-2025-13465]) Tj ET
+BT /F1 10 Tf 48 691.0 Td (Why it matters: Known vulnerable packages are a common entry point for attackers.) Tj ET
+BT /F1 10 Tf 48 678.5 Td (Remediation: Upgrade to a fixed version or apply mitigation, and add dependency scanning to the) Tj ET
+BT /F1 10 Tf 48 666.0 Td (build pipeline.) Tj ET
+BT /F1 10 Tf 48 653.5 Td (Controls: CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management; ISO) Tj ET
+BT /F1 10 Tf 48 641.0 Td (27001:2022 - ISO-A.8.8: Management of technical vulnerabilities; NIST CSF 2.0 - NIST-DE.CM:) Tj ET
+BT /F1 10 Tf 48 628.5 Td (Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and) Tj ET
+BT /F1 10 Tf 48 616.0 Td (continuous improvement; PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems) Tj ET
+BT /F1 10 Tf 48 603.5 Td () Tj ET
+BT /F2 12 Tf 48 585.0 Td ([Medium] Encryption disabled in Terraform \(IAC-TF-ENCRYPTION-OFF\)) Tj ET
+BT /F1 10 Tf 48 567.0 Td (Category: IaC | Confidence: high | Asset: main.tf) Tj ET
+BT /F1 10 Tf 48 554.5 Td (Evidence: line 10: storage_encrypted = false) Tj ET
+BT /F1 10 Tf 48 542.0 Td (Why it matters: Unencrypted storage exposes data if disks, snapshots or buckets are accessed or) Tj ET
+BT /F1 10 Tf 48 529.5 Td (leaked.) Tj ET
+BT /F1 10 Tf 48 517.0 Td (Remediation: Enable encryption at rest with the appropriate key management service.) Tj ET
+BT /F1 10 Tf 48 504.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 492.0 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 479.5 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 467.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 454.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 442.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 429.5 Td () Tj ET
+BT /F2 12 Tf 48 411.0 Td ([Medium] Possible bank account number exposed \(NG-PII-ACCOUNT\)) Tj ET
+BT /F1 10 Tf 48 393.0 Td (Category: PII | Confidence: medium | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 380.5 Td (Evidence: line 16: account_number: "[REDACTED:NUMBER]",) Tj ET
+BT /F1 10 Tf 48 368.0 Td (Why it matters: Customer account numbers combined with other data increase fraud risk.) Tj ET
+BT /F1 10 Tf 48 355.5 Td (Remediation: Remove customer account data from source files and logs; use masked or synthetic) Tj ET
+BT /F1 10 Tf 48 343.0 Td (values.) Tj ET
+BT /F1 10 Tf 48 330.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 318.0 Td (27001:2022 - ISO-A.8.12: Data leakage prevention; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 305.5 Td (data protection by design; NDPA - NDPA-s.40: Personal data breach notification readiness \(72) Tj ET
+BT /F1 10 Tf 48 293.0 Td (hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR:) Tj ET
+BT /F1 10 Tf 48 280.5 Td (Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 268.0 Td () Tj ET
+BT /F2 12 Tf 48 249.5 Td ([Medium] Possible TIN exposed \(NG-PII-TIN\)) Tj ET
+BT /F1 10 Tf 48 231.5 Td (Category: PII | Confidence: medium | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 219.0 Td (Evidence: line 15: tin: "[REDACTED:TIN]",) Tj ET
+BT /F1 10 Tf 48 206.5 Td (Why it matters: Tax identifiers can be used for business identity fraud and should not sit in) Tj ET
+
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 4295 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (public repositories.) Tj ET
+BT /F1 10 Tf 48 777.5 Td (Remediation: Remove the identifier, rotate any linked credentials and use fictitious identifiers) Tj ET
+BT /F1 10 Tf 48 765.0 Td (in tests.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 740.0 Td (27001:2022 - ISO-A.8.12: Data leakage prevention; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 727.5 Td (data protection by design; NDPA - NDPA-s.40: Personal data breach notification readiness \(72) Tj ET
+BT /F1 10 Tf 48 715.0 Td (hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR:) Tj ET
+BT /F1 10 Tf 48 702.5 Td (Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 690.0 Td () Tj ET
+BT /F2 12 Tf 48 671.5 Td ([Low] Container image uses latest tag \(IAC-K8S-LATEST-TAG\)) Tj ET
+BT /F1 10 Tf 48 653.5 Td (Category: IaC | Confidence: medium | Asset: k8s-deployment.yaml) Tj ET
+BT /F1 10 Tf 48 641.0 Td (Evidence: line 18: image: demo/api:latest) Tj ET
+BT /F1 10 Tf 48 628.5 Td (Why it matters: Unpinned images make deployments unpredictable and weaken supply-chain control.) Tj ET
+BT /F1 10 Tf 48 616.0 Td (Remediation: Pin images to an immutable version or digest.) Tj ET
+BT /F1 10 Tf 48 603.5 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 591.0 Td (27001:2022 - ISO-A.8.9: Configuration management; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 578.5 Td (data protection by design; NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous) Tj ET
+BT /F1 10 Tf 48 566.0 Td (improvement; NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration; PCI DSS) Tj ET
+BT /F1 10 Tf 48 553.5 Td (4.0 - PCI-Req-2: Apply secure configurations; PCI DSS 4.0 - PCI-Req-6: Develop and maintain) Tj ET
+BT /F1 10 Tf 48 541.0 Td (secure systems) Tj ET
+BT /F1 10 Tf 48 528.5 Td () Tj ET
+BT /F2 12 Tf 48 510.0 Td ([Low] Possible Nigerian phone number exposed \(NG-PII-PHONE\)) Tj ET
+BT /F1 10 Tf 48 492.0 Td (Category: PII | Confidence: low | Asset: app.js) Tj ET
+BT /F1 10 Tf 48 479.5 Td (Evidence: line 17: phone: "[REDACTED:NUMBER]",) Tj ET
+BT /F1 10 Tf 48 467.0 Td (Why it matters: Personal phone numbers are personal data and can feed social engineering and) Tj ET
+BT /F1 10 Tf 48 454.5 Td (SIM-swap attacks.) Tj ET
+BT /F1 10 Tf 48 442.0 Td (Remediation: Confirm whether the number is an approved business contact. Remove personal numbers) Tj ET
+BT /F1 10 Tf 48 429.5 Td (from public repositories.) Tj ET
+BT /F1 10 Tf 48 417.0 Td (Controls: CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management; ISO) Tj ET
+BT /F1 10 Tf 48 404.5 Td (27001:2022 - ISO-A.8.12: Data leakage prevention; NDPA - NDPA-s.24: Security of processing and) Tj ET
+BT /F1 10 Tf 48 392.0 Td (data protection by design; NDPA - NDPA-s.40: Personal data breach notification readiness \(72) Tj ET
+BT /F1 10 Tf 48 379.5 Td (hours\); NIST CSF 2.0 - NIST-DE.CM: Detect: continuous monitoring; NIST CSF 2.0 - NIST-GV.RR:) Tj ET
+BT /F1 10 Tf 48 367.0 Td (Governance: risk response and continuous improvement) Tj ET
+BT /F1 10 Tf 48 354.5 Td () Tj ET
+BT /F2 12 Tf 48 336.0 Td (Remediation plan) Tj ET
+BT /F1 10 Tf 48 318.0 Td () Tj ET
+BT /F2 12 Tf 48 299.5 Td (Now - critical and high) Tj ET
+BT /F1 10 Tf 48 281.5 Td (- AWS access key exposed \(app.js\): Disable and rotate the key now, review CloudTrail for use,) Tj ET
+BT /F1 10 Tf 48 269.0 Td (remove it from source and history, and move secrets to a managed vault.) Tj ET
+BT /F1 10 Tf 48 256.5 Td (- Private key exposed \(fake-key.pem\): Revoke and rotate the key pair immediately, remove the key) Tj ET
+BT /F1 10 Tf 48 244.0 Td (from source and history, and store private keys in an HSM or secret manager.) Tj ET
+BT /F1 10 Tf 48 231.5 Td (- Known vulnerability in lodash 4.17.15 \(package-lock.json\): Upgrade to a fixed version or apply) Tj ET
+BT /F1 10 Tf 48 219.0 Td (mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 206.5 Td (- Public access setting in CloudFormation \(cloudformation.yaml\): Set public access to false or) Tj ET
+
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 4388 >>
+stream
+BT /F1 10 Tf 48 790.0 Td (remove public ACLs and use least privilege policies.) Tj ET
+BT /F1 10 Tf 48 777.5 Td (- SYS_ADMIN capability granted to a container \(docker-compose.yml\): Drop all capabilities and) Tj ET
+BT /F1 10 Tf 48 765.0 Td (add only the specific capability required.) Tj ET
+BT /F1 10 Tf 48 752.5 Td (- Docker socket mounted in a container \(docker-compose.yml\): Remove the socket mount or use a) Tj ET
+BT /F1 10 Tf 48 740.0 Td (restricted proxy with limited API access.) Tj ET
+BT /F1 10 Tf 48 727.5 Td (- Host network mode in Docker Compose \(docker-compose.yml\): Remove host network mode and publish) Tj ET
+BT /F1 10 Tf 48 715.0 Td (only required ports bound to specific interfaces.) Tj ET
+BT /F1 10 Tf 48 702.5 Td (- Privileged container in Docker Compose \(docker-compose.yml\): Remove privileged mode and grant) Tj ET
+BT /F1 10 Tf 48 690.0 Td (only the specific capabilities or devices the service needs.) Tj ET
+BT /F1 10 Tf 48 677.5 Td (- Host namespace enabled in Kubernetes \(k8s-deployment.yaml\): Remove host namespace settings) Tj ET
+BT /F1 10 Tf 48 665.0 Td (unless strictly required and document any exception.) Tj ET
+BT /F1 10 Tf 48 652.5 Td (- Privileged container in Kubernetes manifest \(k8s-deployment.yaml\): Remove privileged mode, set) Tj ET
+BT /F1 10 Tf 48 640.0 Td (allowPrivilegeEscalation false, drop capabilities and run as non-root.) Tj ET
+BT /F1 10 Tf 48 627.5 Td (- Open ingress rule in infrastructure code \(main.tf\): Restrict the CIDR to known networks, use a) Tj ET
+BT /F1 10 Tf 48 615.0 Td (VPN or bastion, and limit ports.) Tj ET
+BT /F1 10 Tf 48 602.5 Td (- Publicly accessible database in Terraform \(main.tf\): Set publicly_accessible to false, place) Tj ET
+BT /F1 10 Tf 48 590.0 Td (the database in a private subnet and restrict security groups.) Tj ET
+BT /F1 10 Tf 48 577.5 Td (- Public storage ACL in Terraform \(main.tf\): Use private ACLs and bucket policies, enable public) Tj ET
+BT /F1 10 Tf 48 565.0 Td (access block and review existing objects.) Tj ET
+BT /F1 10 Tf 48 552.5 Td (- Possible BVN exposed \(app.js\): Remove the value from the file, rotate any related access,) Tj ET
+BT /F1 10 Tf 48 540.0 Td (review logs and access history, and notify the data protection officer. Replace real values with) Tj ET
+BT /F1 10 Tf 48 527.5 Td (synthetic test data.) Tj ET
+BT /F1 10 Tf 48 515.0 Td (- Possible NIN exposed \(app.js\): Remove the value, restrict access to the source, review audit) Tj ET
+BT /F1 10 Tf 48 502.5 Td (logs and use synthetic test data.) Tj ET
+BT /F1 10 Tf 48 490.0 Td (- Database URL with credentials exposed \(.env\): Rotate the database password, restrict network) Tj ET
+BT /F1 10 Tf 48 477.5 Td (access, remove the URL from source and use environment or vault delivery.) Tj ET
+BT /F1 10 Tf 48 465.0 Td (- Possible API key or secret in source \(.env\): Confirm the value is a real secret, rotate it,) Tj ET
+BT /F1 10 Tf 48 452.5 Td (remove it from source and git history, and load it from a secret manager.) Tj ET
+BT /F1 10 Tf 48 440.0 Td () Tj ET
+BT /F2 12 Tf 48 421.5 Td (30 days - medium) Tj ET
+BT /F1 10 Tf 48 403.5 Td (- Known vulnerability in lodash 4.17.15 \(package-lock.json\): Upgrade to a fixed version or apply) Tj ET
+BT /F1 10 Tf 48 391.0 Td (mitigation, and add dependency scanning to the build pipeline.) Tj ET
+BT /F1 10 Tf 48 378.5 Td (- Encryption disabled in Terraform \(main.tf\): Enable encryption at rest with the appropriate key) Tj ET
+BT /F1 10 Tf 48 366.0 Td (management service.) Tj ET
+BT /F1 10 Tf 48 353.5 Td (- Possible bank account number exposed \(app.js\): Remove customer account data from source files) Tj ET
+BT /F1 10 Tf 48 341.0 Td (and logs; use masked or synthetic values.) Tj ET
+BT /F1 10 Tf 48 328.5 Td (- Possible TIN exposed \(app.js\): Remove the identifier, rotate any linked credentials and use) Tj ET
+BT /F1 10 Tf 48 316.0 Td (fictitious identifiers in tests.) Tj ET
+BT /F1 10 Tf 48 303.5 Td () Tj ET
+BT /F2 12 Tf 48 285.0 Td (90 days - low and hygiene) Tj ET
+BT /F1 10 Tf 48 267.0 Td (- Container image uses latest tag \(k8s-deployment.yaml\): Pin images to an immutable version or) Tj ET
+BT /F1 10 Tf 48 254.5 Td (digest.) Tj ET
+BT /F1 10 Tf 48 242.0 Td (- Possible Nigerian phone number exposed \(app.js\): Confirm whether the number is an approved) Tj ET
+BT /F1 10 Tf 48 229.5 Td (business contact. Remove personal numbers from public repositories.) Tj ET
+
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 3411 >>
+stream
+BT /F1 10 Tf 48 790.0 Td () Tj ET
+BT /F2 12 Tf 48 771.5 Td (Compliance mapping) Tj ET
+BT /F1 10 Tf 48 753.5 Td (- NIST CSF 2.0 - NIST-GV.RR: Governance: risk response and continuous improvement \(28 findings\)) Tj ET
+BT /F1 10 Tf 48 741.0 Td (- CBN CSF - CBN-CSF-5.1: Data security, access control and configuration management \(23) Tj ET
+BT /F1 10 Tf 48 728.5 Td (findings\)) Tj ET
+BT /F1 10 Tf 48 716.0 Td (- NDPA - NDPA-s.24: Security of processing and data protection by design \(23 findings\)) Tj ET
+BT /F1 10 Tf 48 703.5 Td (- PCI DSS 4.0 - PCI-Req-6: Develop and maintain secure systems \(17 findings\)) Tj ET
+BT /F1 10 Tf 48 691.0 Td (- NIST CSF 2.0 - NIST-DE.CM: Detect: continuous monitoring \(16 findings\)) Tj ET
+BT /F1 10 Tf 48 678.5 Td (- ISO 27001:2022 - ISO-A.8.9: Configuration management \(12 findings\)) Tj ET
+BT /F1 10 Tf 48 666.0 Td (- NIST CSF 2.0 - NIST-PR.PS: Protect: platform security and configuration \(12 findings\)) Tj ET
+BT /F1 10 Tf 48 653.5 Td (- PCI DSS 4.0 - PCI-Req-2: Apply secure configurations \(12 findings\)) Tj ET
+BT /F1 10 Tf 48 641.0 Td (- CBN CSF - CBN-CSF-4.1: Cyber risk identification and vulnerability management \(11 findings\)) Tj ET
+BT /F1 10 Tf 48 628.5 Td (- ISO 27001:2022 - ISO-A.8.12: Data leakage prevention \(11 findings\)) Tj ET
+BT /F1 10 Tf 48 616.0 Td (- NDPA - NDPA-s.40: Personal data breach notification readiness \(72 hours\) \(11 findings\)) Tj ET
+BT /F1 10 Tf 48 603.5 Td (- ISO 27001:2022 - ISO-A.8.24: Use of cryptography \(6 findings\)) Tj ET
+BT /F1 10 Tf 48 591.0 Td (- ISO 27001:2022 - ISO-A.8.8: Management of technical vulnerabilities \(5 findings\)) Tj ET
+BT /F1 10 Tf 48 578.5 Td (- NDPA - s.24 security of processing \(2 findings\)) Tj ET
+BT /F1 10 Tf 48 566.0 Td (This is a mapping to recognised control language, not an audit, certification or legal opinion.) Tj ET
+BT /F1 10 Tf 48 553.5 Td () Tj ET
+BT /F2 12 Tf 48 535.0 Td (Incident reporting quick reference) Tj ET
+BT /F1 10 Tf 48 517.0 Td (- CBN \(24 hours\): Incident reporting expectation for banks and payment service banks under the) Tj ET
+BT /F1 10 Tf 48 504.5 Td (CBN cybersecurity framework.) Tj ET
+BT /F1 10 Tf 48 492.0 Td (- NDPC \(72 hours\): Notify the Nigeria Data Protection Commission from awareness of a qualifying) Tj ET
+BT /F1 10 Tf 48 479.5 Td (personal data breach \(NDPA section 40\).) Tj ET
+BT /F1 10 Tf 48 467.0 Td (- Cybercrimes Act \(As required\): Report qualifying incidents; failure to report can attract) Tj ET
+BT /F1 10 Tf 48 454.5 Td (penalties.) Tj ET
+BT /F1 10 Tf 48 442.0 Td (- ngCERT / NPF-NCCC \(As required\): Coordinate national incident response and cybercrime) Tj ET
+BT /F1 10 Tf 48 429.5 Td (reporting with internal contacts.) Tj ET
+BT /F1 10 Tf 48 417.0 Td () Tj ET
+BT /F2 12 Tf 48 398.5 Td (Dependencies) Tj ET
+BT /F1 10 Tf 48 380.5 Td (- lodash 4.17.15 \(npm, package-lock.json\)) Tj ET
+BT /F1 10 Tf 48 368.0 Td () Tj ET
+BT /F2 12 Tf 48 349.5 Td (Evidence appendix) Tj ET
+BT /F1 10 Tf 48 331.5 Td (Scan ID: scan-0bb89ee4594b | Tool: souqposture 0.1.0 | Ruleset: 2026.12.1) Tj ET
+BT /F1 10 Tf 48 319.0 Td (Started: 2026-12-18T16:06:24Z | Finished: 2026-12-18T16:06:28Z | Passive: true) Tj ET
+BT /F1 10 Tf 48 306.5 Td (This report is an automated, read-only posture assessment. It is not a penetration test, audit) Tj ET
+BT /F1 10 Tf 48 294.0 Td (or certification. Only scan systems you own or have written permission to assess.) Tj ET
+
+endstream
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000197 00000 n 
+0000000294 00000 n 
+0000000396 00000 n 
+0000000532 00000 n 
+0000005047 00000 n 
+0000005183 00000 n 
+0000009562 00000 n 
+0000009699 00000 n 
+0000014201 00000 n 
+0000014339 00000 n 
+0000018877 00000 n 
+0000019015 00000 n 
+0000023550 00000 n 
+0000023688 00000 n 
+0000028024 00000 n 
+0000028162 00000 n 
+0000032698 00000 n 
+0000032836 00000 n 
+0000037545 00000 n 
+0000037683 00000 n 
+0000042084 00000 n 
+0000042222 00000 n 
+0000046570 00000 n 
+0000046708 00000 n 
+0000051149 00000 n 
+0000051287 00000 n 
+trailer
+<< /Size 29 /Root 1 0 R >>
+startxref
+54751
+%%EOF

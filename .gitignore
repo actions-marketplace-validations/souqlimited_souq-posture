@@ -1,0 +1,9 @@
+# Binaries and build output
+/souqposture
+/souqposture.exe
+/dist/
+/souqposture-report/
+*.test
+
+# Local scan output
+.DS_Store

@@ -1,0 +1,185 @@
+version: "2026.12.1"
+name: "Nigerian PII and secrets"
+rules:
+  - id: NG-PII-BVN
+    title: "Possible BVN exposed"
+    category: "PII"
+    severity: "high"
+    confidence: "medium"
+    description: "An 11-digit number appears next to a BVN keyword. It may be a Bank Verification Number exposed in source code, logs or public documents."
+    why_it_matters: "BVN data is highly sensitive financial identity data. Exposure can enable identity fraud and breaches NDPA security expectations."
+    remediation: "Remove the value from the file, rotate any related access, review logs and access history, and notify the data protection officer. Replace real values with synthetic test data."
+    effort: "low"
+    owner: "Security"
+    references:
+      - "NDPA 2023, section 24"
+      - "NIBSS BVN operations framework"
+    mappings:
+      NDPA: ["s.24 security of processing"]
+    detection:
+      type: "labeled_regex"
+      pattern: '\b[1-9][0-9]{10}\b'
+      keywords: ["bvn", "bank verification"]
+      require_keyword: true
+  - id: NG-PII-NIN
+    title: "Possible NIN exposed"
+    category: "PII"
+    severity: "high"
+    confidence: "medium"
+    description: "An 11-digit number appears next to a NIN keyword. It may be a National Identification Number exposed in source code, logs or public documents."
+    why_it_matters: "NIN data is sensitive identity data and can be used for impersonation."
+    remediation: "Remove the value, restrict access to the source, review audit logs and use synthetic test data."
+    effort: "low"
+    owner: "Security"
+    references:
+      - "NIMC Act 2026"
+      - "NDPA 2023, section 24"
+    mappings:
+      NDPA: ["s.24 security of processing"]
+    detection:
+      type: "labeled_regex"
+      pattern: '\b[1-9][0-9]{10}\b'
+      keywords: ["nin", "national identification"]
+      require_keyword: true
+  - id: NG-PII-TIN
+    title: "Possible TIN exposed"
+    category: "PII"
+    severity: "medium"
+    confidence: "medium"
+    description: "A tax identification number pattern appears next to a TIN keyword."
+    why_it_matters: "Tax identifiers can be used for business identity fraud and should not sit in public repositories."
+    remediation: "Remove the identifier, rotate any linked credentials and use fictitious identifiers in tests."
+    effort: "low"
+    owner: "Engineering"
+    references:
+      - "NDPA 2023"
+    detection:
+      type: "labeled_regex"
+      pattern: '\b[0-9]{8}-[0-9]{4}\b|\b[0-9]{10,12}\b'
+      keywords: ["tin", "tax identification", "tax id"]
+      require_keyword: true
+  - id: NG-PII-ACCOUNT
+    title: "Possible bank account number exposed"
+    category: "PII"
+    severity: "medium"
+    confidence: "medium"
+    description: "A 10-digit account-like number appears next to an account keyword."
+    why_it_matters: "Customer account numbers combined with other data increase fraud risk."
+    remediation: "Remove customer account data from source files and logs; use masked or synthetic values."
+    effort: "low"
+    owner: "Engineering"
+    references:
+      - "NDPA 2023"
+    detection:
+      type: "labeled_regex"
+      pattern: '\b[0-9]{10}\b'
+      keywords: ["account number", "account no", "account_number", "account_no", "acct no", "acct number", "nuban"]
+      require_keyword: true
+  - id: NG-PII-PHONE
+    title: "Possible Nigerian phone number exposed"
+    category: "PII"
+    severity: "low"
+    confidence: "low"
+    description: "A Nigerian mobile phone number pattern appears near a contact keyword. It may be a business contact or personal data."
+    why_it_matters: "Personal phone numbers are personal data and can feed social engineering and SIM-swap attacks."
+    remediation: "Confirm whether the number is an approved business contact. Remove personal numbers from public repositories."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "labeled_regex"
+      pattern: '(?:\+234|0)[789][01][0-9]{8}\b'
+      keywords: ["phone", "mobile", "whatsapp", "contact", "tel"]
+      require_keyword: true
+  - id: SEC-AWS-ACCESS-KEY
+    title: "AWS access key exposed"
+    category: "Secrets"
+    severity: "critical"
+    confidence: "high"
+    description: "An AWS access key identifier pattern was found in a file."
+    why_it_matters: "Leaked cloud keys can give attackers access to customer data, billing and infrastructure."
+    remediation: "Disable and rotate the key now, review CloudTrail for use, remove it from source and history, and move secrets to a managed vault."
+    effort: "low"
+    owner: "Security"
+    references:
+      - "OWASP Secrets Management Cheat Sheet"
+    detection:
+      type: "regex"
+      pattern: '\bAKIA[0-9A-Z]{16}\b'
+  - id: SEC-PRIVATE-KEY
+    title: "Private key exposed"
+    category: "Secrets"
+    severity: "critical"
+    confidence: "high"
+    description: "A PEM private key block was found."
+    why_it_matters: "A leaked private key can be used to impersonate services, decrypt traffic or sign tokens."
+    remediation: "Revoke and rotate the key pair immediately, remove the key from source and history, and store private keys in an HSM or secret manager."
+    effort: "low"
+    owner: "Security"
+    detection:
+      type: "regex"
+      pattern: '(?s)-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----.*?-----END (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'
+  - id: SEC-DB-URL
+    title: "Database URL with credentials exposed"
+    category: "Secrets"
+    severity: "high"
+    confidence: "high"
+    description: "A database connection URL containing a username and password was found."
+    why_it_matters: "Attackers can connect directly to production or staging databases and extract customer data."
+    remediation: "Rotate the database password, restrict network access, remove the URL from source and use environment or vault delivery."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "regex"
+      pattern: '(?i)(postgres(ql)?|mysql|mongodb(\+srv)?|redis)://[^\s:''"<>]+:[^\s@''"<>]+@[^\s''"<>]+'
+  - id: SEC-GENERIC-API-KEY
+    title: "Possible API key or secret in source"
+    category: "Secrets"
+    severity: "high"
+    confidence: "medium"
+    description: "A key, token, password or secret assignment with a long literal value was found."
+    why_it_matters: "Hard-coded credentials in source code are copied into backups, logs and version history."
+    remediation: "Confirm the value is a real secret, rotate it, remove it from source and git history, and load it from a secret manager."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "regex"
+      pattern: '(?i)(api[_-]?key|secret[_-]?key|app[_-]?secret|access[_-]?token|auth[_-]?token|jwt[_-]?secret|client[_-]?secret|password|passwd)\s*[:=]\s*["'']?[A-Za-z0-9_\-\.]{12,}["'']?'
+  - id: SEC-GOOGLE-API-KEY
+    title: "Google API key exposed"
+    category: "Secrets"
+    severity: "high"
+    confidence: "high"
+    description: "A Google API key pattern was found."
+    why_it_matters: "Leaked API keys can be abused for billing fraud or access to cloud resources."
+    remediation: "Restrict and rotate the key in Google Cloud Console, remove it from source, and use a secret manager."
+    effort: "low"
+    owner: "Security"
+    detection:
+      type: "regex"
+      pattern: '\bAIza[0-9A-Za-z\-_]{35}\b'
+  - id: SEC-SLACK-TOKEN
+    title: "Slack token exposed"
+    category: "Secrets"
+    severity: "high"
+    confidence: "high"
+    description: "A Slack token pattern was found."
+    why_it_matters: "A leaked workspace token exposes internal conversations and files."
+    remediation: "Revoke the token, review workspace audit logs and store a replacement in a vault."
+    effort: "low"
+    owner: "Security"
+    detection:
+      type: "regex"
+      pattern: '\bxox[baprs]-[0-9A-Za-z-]{10,}\b'
+  - id: SEC-BEARER-TOKEN
+    title: "Bearer token exposed"
+    category: "Secrets"
+    severity: "medium"
+    confidence: "medium"
+    description: "A long Bearer token literal was found."
+    why_it_matters: "A static bearer token can be replayed to access APIs."
+    remediation: "Rotate the token, shorten its lifetime, remove it from source and issue tokens at runtime."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "regex"
+      pattern: '(?i)Bearer\s+[A-Za-z0-9\-_\.]{20,}'

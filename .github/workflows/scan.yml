@@ -1,0 +1,61 @@
+name: Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: false
+      - name: Format check
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+
+  posture:
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: false
+      - name: Build
+        run: go build -trimpath -o souqposture ./cmd/souqposture
+      - name: Scan repository
+        run: |
+          ./souqposture scan \
+            --repo . \
+            --offline \
+            --authorised-by "CI" \
+            --authorisation-ref "${{ github.sha }}" \
+            --org "Souq Limited" \
+            --exclude examples/vulnerable-demo-lab \
+            --exclude internal/redact/redact_test.go \
+            --exclude internal/engines/scan_test.go \
+            --out souqposture-report \
+            --format html,md,json,sarif \
+            --fail-on critical
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: souqposture-report
+          path: souqposture-report/
+          if-no-files-found: ignore

@@ -1,0 +1,12 @@
+services:
+  api:
+    image: demo/api:latest
+    network_mode: host
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/data
+    ports:
+      - "0.0.0.0:8080:8080"

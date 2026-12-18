@@ -1,0 +1,67 @@
+version: "2026.12.1"
+name: "TLS and certificate checks"
+rules:
+  - id: TLS-CERT-EXPIRED
+    title: "TLS certificate has expired"
+    category: "TLS"
+    severity: "critical"
+    confidence: "high"
+    description: "The certificate presented by the host is past its expiry date."
+    why_it_matters: "Browsers and mobile apps will reject the connection, and customers may be trained to bypass certificate warnings."
+    remediation: "Renew and deploy the certificate immediately, and add expiry monitoring with alerts at 30, 14 and 7 days."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "cert_expired"
+  - id: TLS-CERT-EXPIRING
+    title: "TLS certificate expires soon"
+    category: "TLS"
+    severity: "high"
+    confidence: "high"
+    description: "The certificate will expire within the configured threshold."
+    why_it_matters: "An unexpected expiry causes outages and payment failures."
+    remediation: "Renew the certificate and automate renewal and deployment."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "cert_expiring"
+      days: 30
+  - id: TLS-CERT-HOSTNAME
+    title: "TLS certificate does not match the hostname"
+    category: "TLS"
+    severity: "high"
+    confidence: "high"
+    description: "The certificate names do not cover the scanned domain."
+    why_it_matters: "Clients will reject the connection or show warnings, and users may ignore them."
+    remediation: "Issue a certificate that includes the exact hostname, and remove stale or wildcard misconfigurations."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "cert_hostname"
+  - id: TLS-CERT-UNTRUSTED
+    title: "TLS certificate chain is not trusted"
+    category: "TLS"
+    severity: "high"
+    confidence: "medium"
+    description: "The certificate chain could not be verified against public roots."
+    why_it_matters: "Applications and customers cannot establish that they are talking to the genuine service."
+    remediation: "Install the correct intermediate certificate, use a publicly trusted CA and test the chain from an external network."
+    effort: "low"
+    owner: "Engineering"
+    detection:
+      type: "cert_untrusted"
+  - id: TLS-WEAK-PROTOCOL
+    title: "Legacy TLS protocol accepted"
+    category: "TLS"
+    severity: "high"
+    confidence: "high"
+    description: "The server accepted a deprecated TLS version during a safe handshake test."
+    why_it_matters: "TLS 1.0 and TLS 1.1 have known weaknesses and are not acceptable for financial or personal data."
+    remediation: "Disable TLS 1.0 and TLS 1.1 and require TLS 1.2 or higher with modern cipher suites."
+    effort: "low"
+    owner: "Engineering"
+    references:
+      - "PCI DSS 4.0 Requirement 4"
+    detection:
+      type: "weak_tls_versions"
+      weak_versions: ["TLS 1.0", "TLS 1.1"]

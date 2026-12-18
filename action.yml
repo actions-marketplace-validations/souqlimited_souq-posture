@@ -1,0 +1,79 @@
+name: Souq Posture
+description: Read-only security posture scan and Nigerian compliance report
+inputs:
+  repo:
+    description: Repository path to scan
+    required: false
+    default: "."
+  domain:
+    description: Domain to scan (requires authorised-by and authorisation-ref)
+    required: false
+    default: ""
+  authorised-by:
+    description: Person or role authorising a network scan
+    required: false
+    default: ""
+  authorisation-ref:
+    description: Authorisation reference or ticket for a network scan
+    required: false
+    default: ""
+  organisation:
+    description: Organisation name shown in the report
+    required: false
+    default: ""
+  brand:
+    description: Brand name shown in the report
+    required: false
+    default: ""
+  formats:
+    description: Comma-separated output formats
+    required: false
+    default: "html,pdf,md,json,sarif"
+  fail-on:
+    description: Fail the step if a finding at or above this severity exists
+    required: false
+    default: ""
+  output:
+    description: Output directory for reports
+    required: false
+    default: "souqposture-report"
+  offline:
+    description: Disable live network lookups
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: "1.23.x"
+        cache: false
+    - name: Build and run Souq Posture
+      shell: bash
+      env:
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_DOMAIN: ${{ inputs.domain }}
+        INPUT_AUTHORISED_BY: ${{ inputs.authorised-by }}
+        INPUT_AUTHORISATION_REF: ${{ inputs.authorisation-ref }}
+        INPUT_ORGANISATION: ${{ inputs.organisation }}
+        INPUT_BRAND: ${{ inputs.brand }}
+        INPUT_FORMATS: ${{ inputs.formats }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_OFFLINE: ${{ inputs.offline }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        cd "$ACTION_PATH"
+        go build -o "$RUNNER_TEMP/souqposture" ./cmd/souqposture
+        args=(scan --out "$INPUT_OUTPUT" --format "$INPUT_FORMATS")
+        [ -n "$INPUT_REPO" ] && args+=(--repo "$INPUT_REPO")
+        [ -n "$INPUT_DOMAIN" ] && args+=(--domain "$INPUT_DOMAIN")
+        [ -n "$INPUT_AUTHORISED_BY" ] && args+=(--authorised-by "$INPUT_AUTHORISED_BY")
+        [ -n "$INPUT_AUTHORISATION_REF" ] && args+=(--authorisation-ref "$INPUT_AUTHORISATION_REF")
+        [ -n "$INPUT_ORGANISATION" ] && args+=(--org "$INPUT_ORGANISATION")
+        [ -n "$INPUT_BRAND" ] && args+=(--brand "$INPUT_BRAND")
+        [ -n "$INPUT_FAIL_ON" ] && args+=(--fail-on "$INPUT_FAIL_ON")
+        [ "$INPUT_OFFLINE" = "true" ] && args+=(--offline)
+        "$RUNNER_TEMP/souqposture" "${args[@]}"
