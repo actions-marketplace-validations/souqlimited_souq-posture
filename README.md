@@ -26,7 +26,7 @@ Version 0.1 is passive and read-only. It is not a penetration test, audit or cer
 
 ### Build and install
 
-Requires Go 1.23 or newer.
+Requires Go 1.26 or newer.
 
 ```bash
 go build -o souqposture ./cmd/souqposture

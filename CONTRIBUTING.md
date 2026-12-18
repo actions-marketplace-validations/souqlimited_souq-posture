@@ -10,7 +10,7 @@ Thank you for improving Souq Posture. Keep contributions small, tested and safe.
 
 ## Development
 
-Requirements: Go 1.23 or newer.
+Requirements: Go 1.26 or newer.
 
 ```bash
 gofmt -w .
