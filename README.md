@@ -1,5 +1,10 @@
 ## Souq Posture
 
+[![Release](https://img.shields.io/github/v/release/souqlimited/souq-posture)](https://github.com/souqlimited/souq-posture/releases)
+[![Go Reference](https://img.shields.io/badge/Go%20Reference-pkg.go.dev-00ADD8?logo=go&logoColor=white)](https://pkg.go.dev/github.com/souqlimited/souq-posture)
+[![License](https://img.shields.io/github/license/souqlimited/souq-posture)](./LICENSE)
+[![Public Good](https://img.shields.io/badge/Public%20Good-yes-brightgreen)](https://github.com/souqlimited/souq-posture)
+
 **Open-source, read-only security posture scanner and Nigerian compliance report generator.**
 
 Souq Posture checks a domain or a local repository for common exposure, masks secrets and personal data, and produces reports for founders, security teams, auditors, and boards. It maps findings to Nigerian and international control language and never exploits, logs in to, or changes a target.
