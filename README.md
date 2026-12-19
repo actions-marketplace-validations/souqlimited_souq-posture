@@ -29,7 +29,7 @@ Souq Posture closes the security and compliance gap for Nigerian startups and SM
 | Dependencies and containers | OSV vulnerability lookup, CycloneDX SBOM, optional Trivy image scan |
 | Infrastructure as code | Terraform, Kubernetes, Docker Compose and CloudFormation misconfigurations |
 
-Version 0.1 is passive and read-only. It is not a penetration test, audit or certification. Only scan systems you own or have written permission to assess.
+Version 1.0 is passive and read-only. It is not a penetration test, audit or certification. Only scan systems you own or have written permission to assess.
 
 ### Build and install
 
