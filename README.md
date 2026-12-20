@@ -15,7 +15,7 @@ Souq Posture closes the security and compliance gap for Nigerian startups and SM
 
 | Question | Answer |
 |---|---|
-| Why does Souq Posture exist? | Nigerian startups, fintechs and banks face security and compliance questions from [CBN](https://www.cbn.gov.ng/Out/2024/BSD/CBN%20Risk-Based%20Cybersecurity%20Framework%20for%20DMBs%20and%20PSBs_2024.pdf), [NDPA](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf) and [PCI](https://www.pcisecuritystandards.org/about_us/press_releases/securing-the-future-of-payments-pci-ssc-publishes-pci-data-security-standard-v4-0/), yet many have no security team. Souq Posture gives them a fast, safe, read-only scan and a plain-English report with prioritised fixes and control mappings. It turns a vague worry into evidence a founder, auditor or board can act on. |
+| Why does Souq Posture exist? | Nigerian startups, fintechs and banks face security and compliance questions from [CBN](https://www.cbn.gov.ng/), [NDPC](https://ndpc.gov.ng/) and [PCI](https://www.pcisecuritystandards.org/about_us/press_releases/securing-the-future-of-payments-pci-ssc-publishes-pci-data-security-standard-v4-0/), yet many have no security team. Souq Posture gives them a fast, safe, read-only scan and a plain-English report with prioritised fixes and control mappings. It turns a vague worry into evidence a founder, auditor or board can act on. |
 | Who will use it? | Founders and small security teams at Nigerian startups and fintechs; compliance and risk officers at banks and payment service banks; auditors, consultants and data protection officers; boards and investors who need a clear risk view; developers who want the scan in CI through the GitHub Action. |
 
 ### What it checks
@@ -29,7 +29,7 @@ Souq Posture closes the security and compliance gap for Nigerian startups and SM
 | Dependencies and containers | OSV vulnerability lookup, CycloneDX SBOM, optional Trivy image scan |
 | Infrastructure as code | Terraform, Kubernetes, Docker Compose and CloudFormation misconfigurations |
 
-Version 0.1 is passive and read-only. It is not a penetration test, audit or certification. Only scan systems you own or have written permission to assess.
+Version 1.0 is passive and read-only. It is not a penetration test, audit or certification. Only scan systems you own or have written permission to assess.
 
 ### Build and install
 
